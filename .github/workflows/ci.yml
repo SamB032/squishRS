@@ -10,14 +10,14 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     container:
-      image: xd009642/tarpaulin:develop-nightly
+      image: xd009642/tarpaulin@sha256:80a2a9e67d6e75c79cfbf5e255e3f12712341228feba94f3ad1f3e8a1caa30ba:develop-nightly
       options: --security-opt seccomp=unconfined
 
     name: Build and Test
 
     steps:
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Install rustup components
         run: |
@@ -37,13 +37,13 @@ jobs:
         run: cargo +nightly tarpaulin --all-features --timeout 120 --out HTML --fail-under 80
 
       - name: Upload HTML coverage report
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: code-coverage-report
           path: tarpaulin-report.html
 
       - name: Trivy Scan
-        uses: aquasecurity/trivy-action@0.35.0
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
         with:
           scan-type: "fs"
           scan-ref: "target/release/squishrs"
