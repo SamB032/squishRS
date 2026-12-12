@@ -10,7 +10,7 @@ jobs:
   build-and-test:
     runs-on: ubuntu-latest
     container:
-      image: xd009642/tarpaulin@sha256:80a2a9e67d6e75c79cfbf5e255e3f12712341228feba94f3ad1f3e8a1caa30ba:develop-nightly
+      image: xd009642/tarpaulin@sha256:07429c2179d580508725dc1a65095b85cfd2965b9f348fc7c298d9dedcc92d57:develop-nightly
       options: --security-opt seccomp=unconfined
 
     name: Build and Test
